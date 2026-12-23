@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Üçevler Taksi · Ana sayfa</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}
+.btn{transition:transform .15s ease,filter .15s ease,background-color .15s ease;cursor:pointer}
+.btn:hover{filter:brightness(.93)}
+.card{transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:0 14px 34px rgba(15,26,46,.1);border-color:#C9D1E0}
+.navlink{position:relative;padding:6px 0}
+.navlink:hover{color:#2D62B3}
+.flink:hover{color:#F2B21B}
+.more:hover{color:#2D62B3}
+.field{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid #C9D1E0;border-radius:6px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;font-weight:500;color:#0F1A2E;background:#fff}
+.field::placeholder{color:#7A8498;font-weight:400}
+textarea.field{min-height:132px;resize:vertical;line-height:1.55}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2D62B3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.btn,.card{transition:none}}
+</style>
+</helmet>
+
+<div style="width:100%;background:#fff;color:#0F1A2E;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6">
+
+  <!-- ÜST BİLGİ ÇUBUĞU -->
+  <div style="background:#0F1A2E;color:#C9D1E3;padding:0 40px;box-sizing:border-box;font-size:13.5px;font-weight:500">
+    <div style="max-width:1200px;margin:0 auto;min-height:42px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding:6px 0">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px">
+        <a href="tel:02244436443" style="display:inline-flex;align-items:center;gap:8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+          <span style="color:#fff;font-weight:600">0224 443 6 443</span>
+        </a>
+        <a href="tel:05327630777" style="display:inline-flex;align-items:center;gap:8px"><span style="color:#fff;font-weight:600">0532 763 0 777</span></a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px">
+        <span>[Çalışma saatleri]</span>
+        <a class="flink" href="#geri-bildirim">Öneri &amp; şikayet</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA MENÜ -->
+  <header style="background:#fff;border-bottom:1px solid #E2E6EE;padding:0 40px;box-sizing:border-box">
+    <div style="max-width:1200px;margin:0 auto;min-height:84px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:10px 0">
+      <a href="#ana" style="display:flex;align-items:center;gap:14px" aria-label="Üçevler Taksi ana sayfa">
+        <svg width="56" height="47" viewBox="0 0 150 124" role="img" aria-label="Üçevler Taksi logosu">
+          <g transform="rotate(-16 40 42)"><path d="M8 40 L40 12 L72 40 V72 H8 Z" fill="#D8392F"></path><rect x="28" y="42" width="24" height="22" fill="#F2B21B"></rect><path d="M40 42 V64 M28 53 H52" stroke="#D8392F" stroke-width="3"></path></g>
+          <g transform="rotate(14 110 40)"><path d="M78 38 L110 10 L142 38 V70 H78 Z" fill="#2D62B3"></path><rect x="98" y="40" width="24" height="22" fill="#F2B21B"></rect><path d="M110 40 V62 M98 51 H122" stroke="#2D62B3" stroke-width="3"></path></g>
+          <path d="M28 82 L75 46 L122 82 V118 H28 Z" fill="#0F1A2E"></path>
+          <path d="M22 84 L75 42 L128 84" fill="none" stroke="#F2B21B" stroke-width="4" stroke-linejoin="round"></path>
+          <rect x="58" y="86" width="34" height="30" fill="#F2B21B"></rect><path d="M75 86 V116 M58 101 H92" stroke="#0F1A2E" stroke-width="3"></path>
+        </svg>
+        <span style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1.05">Üçevler Taksi</span>
+          <span style="font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5B6579">Taksi Durağı</span>
+        </span>
+      </a>
+      <nav aria-label="Ana menü" style="display:flex;flex-wrap:wrap;gap:6px 34px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;font-size:15px">
+        <a class="navlink" href="#hizmetler">Hizmetlerimiz</a>
+        <a class="navlink" href="#araclar">Araçlarımız</a>
+        <a class="navlink" href="#cagir">Taksi çağır</a>
+        <a class="navlink" href="#geri-bildirim">Öneri &amp; şikayet</a>
+        <a class="navlink" href="#iletisim">İletişim</a>
+      </nav>
+      <a class="btn" href="#cagir" style="display:inline-flex;align-items:center;gap:10px;background:#0F1A2E;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;padding:12px 22px;border-radius:6px;min-height:46px;box-sizing:border-box">Taksi çağır</a>
+    </div>
+  </header>
+
+  <!-- KARŞILAMA -->
+  <section id="ana" style="background-color:#0F1A2E;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;color:#fff;padding:88px 40px 96px;box-sizing:border-box">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:56px 72px">
+      <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="display:block;width:40px;height:3px;background:#F2B21B"></span>
+          <span style="font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#F2B21B">Üçevler Taksi Durağı</span>
+        </div>
+        <h1 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(38px,4.7vw,64px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Güvenilir ulaşım, tek bir telefon uzağınızda.</h1>
+        <p style="margin:0;max-width:540px;font-size:19px;font-weight:400;line-height:1.65;color:#B8C2D6">Üçevler Taksi Durağı olarak şehir içi yolculuklarınız için telefonla ve çevrimiçi taksi çağrı hizmeti sunuyoruz. Durağımıza ait tüm araçları plakalarıyla inceleyebilir, görüşlerinizi doğrudan yönetimimize iletebilirsiniz.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px">
+          <a class="btn" href="#cagir" style="display:inline-flex;align-items:center;gap:10px;background:#F2B21B;color:#0F1A2E;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px;padding:15px 28px;border-radius:6px;min-height:52px;box-sizing:border-box">Taksi çağır
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn" href="#araclar" style="display:inline-flex;align-items:center;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:6px;min-height:52px;box-sizing:border-box">Araçlarımızı inceleyin</a>
+        </div>
+      </div>
+
+      <div style="flex:1 1 380px;min-width:0;max-width:460px;background:#fff;color:#0F1A2E;border-radius:10px;padding:36px;box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #E2E6EE">
+          <svg width="52" height="44" viewBox="0 0 150 124" aria-hidden="true">
+            <g transform="rotate(-16 40 42)"><path d="M8 40 L40 12 L72 40 V72 H8 Z" fill="#D8392F"></path><rect x="28" y="42" width="24" height="22" fill="#F2B21B"></rect><path d="M40 42 V64 M28 53 H52" stroke="#D8392F" stroke-width="3"></path></g>
+            <g transform="rotate(14 110 40)"><path d="M78 38 L110 10 L142 38 V70 H78 Z" fill="#2D62B3"></path><rect x="98" y="40" width="24" height="22" fill="#F2B21B"></rect><path d="M110 40 V62 M98 51 H122" stroke="#2D62B3" stroke-width="3"></path></g>
+            <path d="M28 82 L75 46 L122 82 V118 H28 Z" fill="#0F1A2E"></path>
+            <path d="M22 84 L75 42 L128 84" fill="none" stroke="#F2B21B" stroke-width="4" stroke-linejoin="round"></path>
+            <rect x="58" y="86" width="34" height="30" fill="#F2B21B"></rect><path d="M75 86 V116 M58 101 H92" stroke="#0F1A2E" stroke-width="3"></path>
+          </svg>
+          <span style="display:flex;flex-direction:column">
+            <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em">Hızlı çağrı hattı</span>
+            <span style="font-size:14px;color:#5B6579">Aracınız için bizi arayın</span>
+          </span>
+        </div>
+        <a href="tel:02244436443" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#5B6579">Sabit hat</span><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2">0224 443 6 443</span></span>
+          <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#F2B21B;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span>
+        </a>
+        <a href="tel:05327630777" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #E2E6EE">
+          <span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#5B6579">Cep telefonu</span><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.015em;line-height:1.2">0532 763 0 777</span></span>
+          <span style="flex:none;width:44px;height:44px;border-radius:50%;background:#F2B21B;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span>
+        </a>
+        <a class="more" href="#cagir" style="display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;color:#2D62B3">Çevrimiçi talep formunu açın
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <div style="max-width:1200px;margin:72px auto 0;padding-top:36px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:28px 48px">
+      <div style="flex:1 1 280px;min-width:0;display:flex;gap:16px;align-items:flex-start">
+        <span style="flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px">Doğrulanabilir araçlar</span><span style="font-size:14.5px;color:#B8C2D6">Plakasıyla listelenen, durağa kayıtlı araçlar.</span></span>
+      </div>
+      <div style="flex:1 1 280px;min-width:0;display:flex;gap:16px;align-items:flex-start">
+        <span style="flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px">Anında ve randevulu çağrı</span><span style="font-size:14.5px;color:#B8C2D6">Telefonla veya çevrimiçi form ile.</span></span>
+      </div>
+      <div style="flex:1 1 280px;min-width:0;display:flex;gap:16px;align-items:flex-start">
+        <span style="flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>
+        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px">Açık geri bildirim kanalı</span><span style="font-size:14.5px;color:#B8C2D6">Öneri ve şikayetler doğrudan yönetime ulaşır.</span></span>
+      </div>
+    </div>
+  </section>
+  <div style="height:10px;background:repeating-conic-gradient(#0F1A2E 0% 25%,#F2B21B 0% 50%) 0 0/20px 20px" aria-hidden="true"></div>
+
+  <!-- HİZMETLER -->
+  <section id="hizmetler" style="padding:96px 40px;box-sizing:border-box;background:#fff">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+      <div style="max-width:680px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px"><span style="display:block;width:40px;height:3px;background:#F2B21B"></span><span style="font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2D62B3">Hizmetlerimiz</span></div>
+        <h2 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">Her yolculuk için doğru araç, doğru hizmet.</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <article class="card" style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:36px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+          <span style="width:52px;height:52px;border-radius:10px;background:#0F1A2E;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"></path></svg></span>
+          <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em">Şehir içi yolculuk</h3>
+          <p style="margin:0;font-size:16px;color:#4B5568">Üçevler ve çevresinde, adresten adrese konforlu ve hızlı ulaşım.</p>
+          <a class="more" href="#cagir" style="margin-top:auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;color:#0F1A2E">Taksi çağır →</a>
+        </article>
+        <article class="card" style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:36px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+          <span style="width:52px;height:52px;border-radius:10px;background:#0F1A2E;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span>
+          <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em">Randevulu taksi</h3>
+          <p style="margin:0;font-size:16px;color:#4B5568">Erken yolculuklarınız ve planlı randevularınız için saatinizi önceden belirleyin.</p>
+          <a class="more" href="#cagir" style="margin-top:auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;color:#0F1A2E">Randevu oluştur →</a>
+        </article>
+        <article class="card" style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:36px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+          <span style="width:52px;height:52px;border-radius:10px;background:#0F1A2E;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1"></path><circle cx="10" cy="8" r="3.5"></circle><path d="M20 20v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6"></path></svg></span>
+          <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em">Geniş ve çok kişilik araçlar</h3>
+          <p style="margin:0;font-size:16px;color:#4B5568">Station ve minivan seçenekleriyle bagajlı ve kalabalık yolculuklara uygun filo.</p>
+          <a class="more" href="#araclar" style="margin-top:auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;color:#0F1A2E">Araçları incele →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARAÇLAR -->
+  <section id="araclar" style="padding:96px 40px;box-sizing:border-box;background:#F4F6FA;border-top:1px solid #E2E6EE;border-bottom:1px solid #E2E6EE">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px">
+        <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:14px"><span style="display:block;width:40px;height:3px;background:#F2B21B"></span><span style="font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2D62B3">Araçlarımız</span></div>
+          <h2 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">Durağımıza kayıtlı araçlar</h2>
+          <p style="margin:0;max-width:600px;font-size:17px;color:#4B5568">Her araç numarası ve plakasıyla listelenir. Binmeden önce plakayı karşılaştırarak aracın durağımıza ait olduğunu doğrulayabilirsiniz.</p>
+        </div>
+        <div role="group" aria-label="Araç türü" style="display:flex;flex-wrap:wrap;gap:4px 28px">
+          <sc-for list="{{chips}}" as="chip" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{chip.on}}" style="{{chip.style}}" onClick="{{chip.pick}}">{{chip.label}}<span style="margin-left:8px;font-weight:500;opacity:.65">{{chip.count}}</span></button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <sc-for list="{{shown}}" as="c" hint-placeholder-count="3">
+          <article class="card" style="flex:1 1 320px;max-width:389px;min-width:0;background:#fff;border:1px solid #E2E6EE;border-radius:10px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="position:relative;height:208px;background:#E9EDF4;display:flex;align-items:center;justify-content:center">
+              <span style="position:absolute;top:16px;left:16px;background:#0F1A2E;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;padding:6px 11px;border-radius:4px">ARAÇ {{c.no}}</span>
+              <sc-if value="{{ c.isMinivan }}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 320 140" width="80%" style="max-width:310px" role="img" aria-label="Minivan taksi çizimi">
+                  <ellipse cx="160" cy="126" rx="130" ry="6" fill="#0F1A2E" opacity=".12"></ellipse>
+                  <path d="M18 100 C18 84 28 80 42 78 L66 72 C80 50 94 34 124 34 L246 34 C270 34 284 54 290 76 L304 82 C310 86 310 94 310 102 L310 110 C310 114 306 116 302 116 L26 116 C22 116 18 114 18 110 Z" fill="#F2B21B"></path>
+                  <path d="M88 70 C98 52 108 42 128 42 L150 42 L150 70 Z M158 42 L190 42 L190 70 L158 70 Z M198 42 L246 42 C262 42 272 56 278 70 L198 70 Z" fill="#27324A"></path>
+                  <rect x="136" y="24" width="40" height="11" rx="2" fill="#0F1A2E"></rect><text x="156" y="33" text-anchor="middle" font-size="8" font-weight="800" fill="#F2B21B" font-family="Plus Jakarta Sans,sans-serif">TAKSİ</text>
+                  <path d="M150 42 V108 M190 42 V108" stroke="#C48F10" stroke-width="2"></path>
+                  <rect x="20" y="90" width="6" height="10" fill="#D8392F"></rect><rect x="300" y="92" width="9" height="8" fill="#fff"></rect>
+                  <circle cx="82" cy="116" r="20" fill="#0F1A2E"></circle><circle cx="82" cy="116" r="9" fill="#8C93A6"></circle>
+                  <circle cx="248" cy="116" r="20" fill="#0F1A2E"></circle><circle cx="248" cy="116" r="9" fill="#8C93A6"></circle>
+                </svg>
+              </sc-if>
+              <sc-if value="{{ c.isCar }}" hint-placeholder-val="{{ true }}">
+                <svg viewBox="0 0 320 140" width="80%" style="max-width:310px" role="img" aria-label="Taksi çizimi">
+                  <ellipse cx="160" cy="126" rx="130" ry="6" fill="#0F1A2E" opacity=".12"></ellipse>
+                  <path d="M24 96 C24 84 34 80 48 78 L82 72 C96 50 112 38 140 38 L196 38 C222 38 238 54 250 70 L282 76 C296 78 302 86 302 98 L302 108 C302 112 298 114 294 114 L26 114 C22 114 20 112 20 108 Z" fill="#F2B21B"></path>
+                  <path d="M98 70 C108 52 120 46 140 46 L168 46 L168 70 Z M176 46 L196 46 C212 46 224 58 232 70 L176 70 Z" fill="#27324A"></path>
+                  <rect x="148" y="28" width="40" height="11" rx="2" fill="#0F1A2E"></rect><text x="168" y="37" text-anchor="middle" font-size="8" font-weight="800" fill="#F2B21B" font-family="Plus Jakarta Sans,sans-serif">TAKSİ</text>
+                  <path d="M172 46 V106" stroke="#C48F10" stroke-width="2"></path>
+                  <rect x="22" y="88" width="6" height="10" fill="#D8392F"></rect><rect x="292" y="90" width="9" height="8" fill="#fff"></rect>
+                  <circle cx="82" cy="114" r="20" fill="#0F1A2E"></circle><circle cx="82" cy="114" r="9" fill="#8C93A6"></circle>
+                  <circle cx="240" cy="114" r="20" fill="#0F1A2E"></circle><circle cx="240" cy="114" r="9" fill="#8C93A6"></circle>
+                </svg>
+              </sc-if>
+              <span style="position:absolute;bottom:12px;right:14px;font-size:12px;font-weight:500;color:#5B6579">Araç fotoğrafı alanı</span>
+            </div>
+            <div style="padding:22px 24px 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+              <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em">{{c.typeLabel}}</h3>
+              <span style="display:inline-flex;border:2px solid #0F1A2E;border-radius:5px;overflow:hidden;background:#fff">
+                <span style="background:#2D62B3;color:#fff;font-size:10px;font-weight:600;padding:6px 6px 3px;display:flex;align-items:flex-end">TR</span>
+                <span style="padding:4px 11px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:16px;letter-spacing:.08em">{{c.plate}}</span>
+              </span>
+            </div>
+            <div style="padding:8px 24px 20px;display:flex;flex-direction:column;font-size:15px">
+              <div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #EDF0F5"><span style="color:#5B6579">Yolcu kapasitesi</span><span style="font-weight:600;text-align:right">{{c.seats}}</span></div>
+              <div style="display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #EDF0F5"><span style="color:#5B6579">Sürücü</span><span style="font-weight:600;text-align:right">{{c.driver}}</span></div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKSİ ÇAĞIR -->
+  <section id="cagir" style="background:#fff;padding:96px 40px;box-sizing:border-box">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px 80px;align-items:flex-start">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;align-items:center;gap:14px"><span style="display:block;width:40px;height:3px;background:#F2B21B"></span><span style="font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2D62B3">Taksi çağır</span></div>
+        <h2 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">Çevrimiçi taksi talebi oluşturun.</h2>
+        <p style="margin:0;max-width:440px;font-size:17px;color:#4B5568">Bilgilerinizi girin, talebiniz doğrudan durağımıza iletilsin. Beklemeden konuşmak isterseniz çağrı hattımızı arayabilirsiniz.</p>
+        <div style="margin-top:8px;border:1px solid #E2E6EE;border-radius:10px;overflow:hidden">
+          <a href="tel:02244436443" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#fff">
+            <span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#5B6579">Sabit hat</span><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.015em">0224 443 6 443</span></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D62B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+          </a>
+          <a href="tel:05327630777" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#fff;border-top:1px solid #E2E6EE">
+            <span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#5B6579">Cep telefonu</span><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.015em">0532 763 0 777</span></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D62B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+          </a>
+        </div>
+        <p style="margin:0;font-size:14.5px;color:#5B6579">Acil durumlarda formu doldurmadan doğrudan arayın.</p>
+      </div>
+
+      <div style="flex:1 1 500px;min-width:0;background:#fff;border:1px solid #D5DBE7;border-radius:12px;padding:40px;box-sizing:border-box;box-shadow:0 24px 50px rgba(15,26,46,.08)">
+        <sc-if value="{{ callOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;flex-direction:column;gap:4px;padding-bottom:20px;border-bottom:1px solid #E2E6EE">
+              <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.015em">Taksi talep formu</h3>
+              <span style="font-size:14.5px;color:#5B6579">Tüm alanlar zorunludur; varış noktası hariç.</span>
+            </div>
+            <span style="font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2D62B3">İletişim bilgileri</span>
+            <div style="display:flex;flex-wrap:wrap;gap:16px">
+              <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="c-ad" style="font-size:14px;font-weight:600;color:#2B3650">Ad soyad</label>
+                <input class="field" id="c-ad" type="text" autocomplete="name" placeholder="Adınız soyadınız">
+              </div>
+              <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="c-tel" style="font-size:14px;font-weight:600;color:#2B3650">Telefon</label>
+                <input class="field" id="c-tel" type="tel" autocomplete="tel" placeholder="05__ ___ __ __">
+              </div>
+            </div>
+            <span style="font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2D62B3;margin-top:6px">Yolculuk bilgileri</span>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="c-alis" style="font-size:14px;font-weight:600;color:#2B3650">Alış adresi</label>
+              <input class="field" id="c-alis" type="text" placeholder="Mahalle, sokak, bina ve kapı no">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="c-varis" style="font-size:14px;font-weight:600;color:#2B3650">Varış noktası <span style="font-weight:400;color:#7A8498">(isteğe bağlı)</span></label>
+              <input class="field" id="c-varis" type="text" placeholder="Gideceğiniz yer">
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:14px;font-weight:600;color:#2B3650">Yolcu sayısı</span>
+                <div style="display:inline-flex;align-items:center;border:1px solid #C9D1E0;border-radius:6px;overflow:hidden">
+                  <button type="button" aria-label="Yolcu sayısını azalt" onClick="{{paxDec}}" style="width:48px;height:46px;border:0;background:#fff;font-size:22px;font-weight:600;color:#0F1A2E;cursor:pointer">−</button>
+                  <span style="min-width:44px;text-align:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:18px" aria-live="polite">{{pax}}</span>
+                  <button type="button" aria-label="Yolcu sayısını artır" onClick="{{paxInc}}" style="width:48px;height:46px;border:0;background:#fff;font-size:22px;font-weight:600;color:#0F1A2E;cursor:pointer">+</button>
+                </div>
+              </div>
+              <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <span style="font-size:14px;font-weight:600;color:#2B3650">Ne zaman?</span>
+                <div role="group" aria-label="Zaman" style="display:flex;gap:8px">
+                  <sc-for list="{{whenOpts}}" as="w" hint-placeholder-count="2">
+                    <button type="button" aria-pressed="{{w.on}}" style="{{w.style}}" onClick="{{w.pick}}">{{w.label}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <sc-if value="{{ isLater }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:6px;max-width:220px">
+                <label for="c-saat" style="font-size:14px;font-weight:600;color:#2B3650">Saat</label>
+                <input class="field" id="c-saat" type="time" value="18:30">
+              </div>
+            </sc-if>
+            <div style="display:flex;gap:12px;align-items:flex-start;padding-top:4px">
+              <input id="c-onay" type="checkbox" style="flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#0F1A2E">
+              <label for="c-onay" style="font-size:14px;color:#4B5568;line-height:1.55">Kişisel verilerimin yalnızca taksi talebimin işlenmesi amacıyla kullanılmasını kabul ediyorum.</label>
+            </div>
+            <button class="btn" type="button" onClick="{{sendCall}}" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:6px;background:#0F1A2E;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:17px">Talebi gönder</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ callSent }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:12px 0">
+            <span style="width:60px;height:60px;border-radius:50%;background:#0F1A2E;display:flex;align-items:center;justify-content:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </span>
+            <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.015em">Talebiniz durağa iletildi</h3>
+            <p style="margin:0;font-size:17px;color:#4B5568">Durak yetkilisi talebinizi görüp sizinle iletişime geçecek. Telefonunuzun açık olduğundan emin olun. Acil ise 0224 443 6 443 numarasını arayın.</p>
+            <button class="btn" type="button" onClick="{{resetCall}}" style="min-height:48px;padding:12px 24px;border:1.5px solid #0F1A2E;border-radius:6px;background:#fff;color:#0F1A2E;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px">Yeni talep oluştur</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖNERİ & ŞİKAYET -->
+  <section id="geri-bildirim" style="background:#F4F6FA;border-top:1px solid #E2E6EE;padding:96px 40px;box-sizing:border-box">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px 80px;align-items:flex-start">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;align-items:center;gap:14px"><span style="display:block;width:40px;height:3px;background:#F2B21B"></span><span style="font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2D62B3">Öneri &amp; şikayet</span></div>
+        <h2 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance">Görüşleriniz hizmet kalitemizi belirler.</h2>
+        <p style="margin:0;max-width:460px;font-size:17px;color:#4B5568">Yolculuğunuzdan memnun kaldıysanız ya da bir sorun yaşadıysanız bize yazın. Mesajınız doğrudan durak yönetimine ulaşır.</p>
+        <ol style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column">
+          <li style="display:flex;gap:18px;align-items:flex-start">
+            <span style="display:flex;flex-direction:column;align-items:center;align-self:stretch">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#0F1A2E;color:#F2B21B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center">1</span>
+              <span style="flex:1;width:2px;min-height:28px;background:#CBD2E0"></span>
+            </span>
+            <span style="padding:4px 0 28px;display:flex;flex-direction:column"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:17px">Mesajınızı iletin</span><span style="font-size:15px;color:#4B5568">Konuyu, varsa araç numarasını ve notunuzu yazın.</span></span>
+          </li>
+          <li style="display:flex;gap:18px;align-items:flex-start">
+            <span style="display:flex;flex-direction:column;align-items:center;align-self:stretch">
+              <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#0F1A2E;color:#F2B21B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center">2</span>
+              <span style="flex:1;width:2px;min-height:28px;background:#CBD2E0"></span>
+            </span>
+            <span style="padding:4px 0 28px;display:flex;flex-direction:column"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:17px">Yönetim inceler</span><span style="font-size:15px;color:#4B5568">Durak yönetimi mesajınızı değerlendirir.</span></span>
+          </li>
+          <li style="display:flex;gap:18px;align-items:flex-start">
+            <span style="flex:none;width:36px;height:36px;border-radius:50%;background:#0F1A2E;color:#F2B21B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center">3</span>
+            <span style="padding:4px 0 0;display:flex;flex-direction:column"><span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:17px">Size dönüş yapılır</span><span style="font-size:15px;color:#4B5568">İletişim bilgisi bıraktıysanız sizinle iletişime geçilir.</span></span>
+          </li>
+        </ol>
+      </div>
+
+      <div style="flex:1 1 500px;min-width:0;background:#fff;border:1px solid #D5DBE7;border-radius:12px;padding:40px;box-sizing:border-box;box-shadow:0 24px 50px rgba(15,26,46,.07)">
+        <sc-if value="{{ fbOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div role="group" aria-label="Mesaj türü" style="display:flex;gap:4px;background:#EAEEF5;border-radius:8px;padding:4px">
+              <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+                <button type="button" aria-pressed="{{t.on}}" style="{{t.style}}" onClick="{{t.pick}}">{{t.label}}</button>
+              </sc-for>
+            </div>
+            <p style="margin:0;font-size:15.5px;color:#4B5568">{{fbHint}}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:16px">
+              <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="f-konu" style="font-size:14px;font-weight:600;color:#2B3650">Konu</label>
+                <select class="field" id="f-konu">
+                  <option>Sürücü davranışı</option>
+                  <option>Araç temizliği</option>
+                  <option>Ücret</option>
+                  <option>Bekleme süresi</option>
+                  <option>Diğer</option>
+                </select>
+              </div>
+              <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="f-arac" style="font-size:14px;font-weight:600;color:#2B3650">Araç</label>
+                <select class="field" id="f-arac">
+                  <option>Bilmiyorum</option>
+                  <option>Araç 01</option>
+                  <option>Araç 02</option>
+                  <option>Araç 03</option>
+                  <option>Araç 04</option>
+                  <option>Araç 05</option>
+                  <option>Araç 06</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="f-mesaj" style="font-size:14px;font-weight:600;color:#2B3650">Mesajınız</label>
+              <textarea class="field" id="f-mesaj" placeholder="Ne olduğunu kısaca anlatın."></textarea>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:14px;font-weight:600;color:#2B3650">Genel memnuniyetiniz</span>
+              <div role="group" aria-label="Puan" style="display:flex;gap:2px">
+                <sc-for list="{{stars}}" as="st" hint-placeholder-count="5">
+                  <button type="button" aria-label="{{st.label}}" onClick="{{st.pick}}" style="width:44px;height:44px;border:0;background:transparent;padding:6px;cursor:pointer">
+                    <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="{{st.fill}}" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"></path></svg>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="f-iletisim" style="font-size:14px;font-weight:600;color:#2B3650">Telefon veya e-posta <span style="font-weight:400;color:#7A8498">(isteğe bağlı)</span></label>
+              <input class="field" id="f-iletisim" type="text" placeholder="Size dönüş yapmamızı isterseniz yazın">
+            </div>
+            <button class="btn" type="button" onClick="{{sendFb}}" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:6px;background:#0F1A2E;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:17px">{{fbButton}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ fbSent }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:12px 0">
+            <span style="width:60px;height:60px;border-radius:50%;background:#0F1A2E;display:flex;align-items:center;justify-content:center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B21B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </span>
+            <h3 style="margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.015em">{{fbDone}}</h3>
+            <p style="margin:0;font-size:17px;color:#4B5568">Mesajınız durak yönetimine ulaştı. Dönüş istediyseniz bıraktığınız bilgiden sizinle iletişime geçilecek.</p>
+            <button class="btn" type="button" onClick="{{resetFb}}" style="min-height:48px;padding:12px 24px;border:1.5px solid #0F1A2E;border-radius:6px;background:#fff;color:#0F1A2E;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px">Yeni mesaj yaz</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ -->
+  <footer id="iletisim" style="background:#0F1A2E;color:#fff">
+    <div style="height:10px;background:repeating-conic-gradient(#F2B21B 0% 25%,#0F1A2E 0% 50%) 0 0/20px 20px" aria-hidden="true"></div>
+    <div style="padding:72px 40px 32px;box-sizing:border-box">
+      <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+        <div style="display:flex;flex-wrap:wrap;gap:44px 64px;justify-content:space-between">
+          <div style="flex:1.4 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;align-items:center;gap:14px">
+              <svg width="58" height="49" viewBox="0 0 150 124" aria-hidden="true">
+                <g transform="rotate(-16 40 42)"><path d="M8 40 L40 12 L72 40 V72 H8 Z" fill="#E0554B"></path><rect x="28" y="42" width="24" height="22" fill="#F2B21B"></rect><path d="M40 42 V64 M28 53 H52" stroke="#E0554B" stroke-width="3"></path></g>
+                <g transform="rotate(14 110 40)"><path d="M78 38 L110 10 L142 38 V70 H78 Z" fill="#4C80D6"></path><rect x="98" y="40" width="24" height="22" fill="#F2B21B"></rect><path d="M110 40 V62 M98 51 H122" stroke="#4C80D6" stroke-width="3"></path></g>
+                <path d="M28 82 L75 46 L122 82 V118 H28 Z" fill="#F4F6FB"></path>
+                <path d="M22 84 L75 42 L128 84" fill="none" stroke="#F2B21B" stroke-width="4" stroke-linejoin="round"></path>
+                <rect x="58" y="86" width="34" height="30" fill="#F2B21B"></rect><path d="M75 86 V116 M58 101 H92" stroke="#0F1A2E" stroke-width="3"></path>
+              </svg>
+              <span style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.05">Üçevler Taksi</span>
+                <span style="font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B8C2D6">Taksi Durağı</span>
+              </span>
+            </div>
+            <p style="margin:0;max-width:320px;font-size:15px;color:#B8C2D6">Şehir içi yolculuklarınız için telefonla ve çevrimiçi taksi çağrı hizmeti.</p>
+          </div>
+          <div style="flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#F2B21B">İletişim</span>
+            <a class="flink" href="tel:02244436443" style="font-size:17px;font-weight:600">0224 443 6 443</a>
+            <a class="flink" href="tel:05327630777" style="font-size:17px;font-weight:600">0532 763 0 777</a>
+            <span style="font-size:15px;color:#B8C2D6">[Durak adresi]</span>
+            <span style="font-size:15px;color:#B8C2D6">[Çalışma saatleri]</span>
+          </div>
+          <div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#F2B21B">Sayfalar</span>
+            <a class="flink" href="#hizmetler" style="font-size:16px;color:#E3E8F2">Hizmetlerimiz</a>
+            <a class="flink" href="#araclar" style="font-size:16px;color:#E3E8F2">Araçlarımız</a>
+            <a class="flink" href="#cagir" style="font-size:16px;color:#E3E8F2">Taksi çağır</a>
+            <a class="flink" href="#geri-bildirim" style="font-size:16px;color:#E3E8F2">Öneri &amp; şikayet</a>
+          </div>
+          <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:12px">
+            <span style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#F2B21B">Yasal</span>
+            <a class="flink" href="#" style="font-size:16px;color:#E3E8F2">KVKK aydınlatma metni</a>
+            <a class="flink" href="#" style="font-size:16px;color:#E3E8F2">Gizlilik politikası</a>
+            <a class="flink" href="#" style="font-size:16px;color:#E3E8F2">Çerez politikası</a>
+          </div>
+        </div>
+        <div style="border-top:1px solid #2A3753;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:#9AA6BF">
+          <span>© 2026 Üçevler Taksi. Tüm hakları saklıdır.</span>
+          <span>[Ticari unvan] · [Vergi dairesi / no]</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { filter: 'all', pax: 1, when: 'now', callSent: false, tab: 'oneri', rating: 0, fbSent: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const INK = '#0F1A2E';
+    const YEL = '#F2B21B';
+    const fleet = [
+      { no: '01', type: 'sedan', typeLabel: 'Sedan', seats: '4 yolcu', plate: '00 T 000', driver: '[Sürücü adı]' },
+      { no: '02', type: 'sedan', typeLabel: 'Sedan', seats: '4 yolcu', plate: '00 T 000', driver: '[Sürücü adı]' },
+      { no: '03', type: 'station', typeLabel: 'Station', seats: '4 yolcu · geniş bagaj', plate: '00 T 000', driver: '[Sürücü adı]' },
+      { no: '04', type: 'sedan', typeLabel: 'Sedan', seats: '4 yolcu', plate: '00 T 000', driver: '[Sürücü adı]' },
+      { no: '05', type: 'minivan', typeLabel: 'Minivan', seats: '6 yolcu', plate: '00 T 000', driver: '[Sürücü adı]' },
+      { no: '06', type: 'station', typeLabel: 'Station', seats: '4 yolcu · geniş bagaj', plate: '00 T 000', driver: '[Sürücü adı]' }
+    ];
+    const shown = fleet
+      .filter((c) => s.filter === 'all' || c.type === s.filter)
+      .map((c) => ({ ...c, isMinivan: c.type === 'minivan', isCar: c.type !== 'minivan' }));
+    const chipDefs = [['all', 'Tümü'], ['sedan', 'Sedan'], ['station', 'Station'], ['minivan', 'Minivan']];
+    const chips = chipDefs.map(([k, l]) => {
+      const on = s.filter === k;
+      return {
+        label: l,
+        on,
+        count: k === 'all' ? fleet.length : fleet.filter((c) => c.type === k).length,
+        style: "font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px;cursor:pointer;background:transparent;border:0;border-bottom:3px solid " + (on ? YEL : 'transparent') + ';padding:10px 2px;min-height:44px;color:' + (on ? INK : '#5B6579') + ';',
+        pick: () => this.setState({ filter: k })
+      };
+    });
+    const whenOpts = [['now', 'Hemen'], ['later', 'Randevulu']].map(([k, l]) => {
+      const on = s.when === k;
+      return {
+        label: l,
+        on,
+        style: "flex:1;min-height:48px;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;border:1px solid " + (on ? INK : '#C9D1E0') + ';background:' + (on ? INK : '#fff') + ';color:' + (on ? '#fff' : INK) + ';',
+        pick: () => this.setState({ when: k })
+      };
+    });
+    const tabs = [['oneri', 'Öneri'], ['sikayet', 'Şikayet']].map(([k, l]) => {
+      const on = s.tab === k;
+      return {
+        label: l,
+        on,
+        style: "flex:1;min-height:46px;border:0;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:16px;background:" + (on ? INK : 'transparent') + ';color:' + (on ? '#fff' : INK) + ';',
+        pick: () => this.setState({ tab: k })
+      };
+    });
+    const stars = [1, 2, 3, 4, 5].map((n) => ({
+      label: n + ' yıldız',
+      fill: n <= s.rating ? '#E8A500' : '#C9CFDC',
+      pick: () => this.setState({ rating: n })
+    }));
+    const isSikayet = s.tab === 'sikayet';
+    return {
+      chips,
+      shown,
+      whenOpts,
+      tabs,
+      stars,
+      pax: s.pax,
+      isLater: s.when === 'later',
+      callOpen: !s.callSent,
+      callSent: s.callSent,
+      fbOpen: !s.fbSent,
+      fbSent: s.fbSent,
+      fbHint: isSikayet
+        ? 'Yaşadığınız sorunu, mümkünse aracın numarasıyla birlikte anlatın. Her şikayet incelenir.'
+        : 'Hizmetimizi geliştirmemize yardım edecek her öneri bizim için değerlidir.',
+      fbButton: isSikayet ? 'Şikayeti gönder' : 'Öneriyi gönder',
+      fbDone: isSikayet ? 'Şikayetiniz kaydedildi' : 'Öneriniz için teşekkür ederiz',
+      paxDec: () => this.setState({ pax: Math.max(1, s.pax - 1) }),
+      paxInc: () => this.setState({ pax: Math.min(8, s.pax + 1) }),
+      sendCall: () => this.setState({ callSent: true }),
+      resetCall: () => this.setState({ callSent: false, pax: 1, when: 'now' }),
+      sendFb: () => this.setState({ fbSent: true }),
+      resetFb: () => this.setState({ fbSent: false, rating: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>
